@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Acoustic Environment System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark px-3">
+  <span class="navbar-brand mb-0 h1">🎧 Smart Acoustic Environment System</span>
+  <span id="statusBadge" class="badge bg-secondary">Mic: Off</span>
+</nav>
+
+<div class="container-fluid p-4">
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-3">
+      <div class="card metric-card text-center">
+        <div class="card-body">
+          <h6 class="text-muted">Current Noise Level</h6>
+          <h1 id="currentDb">--</h1>
+          <span class="text-muted">dB</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card metric-card text-center">
+        <div class="card-body">
+          <h6 class="text-muted">Detected Sound</h6>
+          <h2 id="currentCategory">--</h2>
+          <span id="currentConfidence" class="text-muted small"></span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card metric-card text-center">
+        <div class="card-body">
+          <h6 class="text-muted">24h Average</h6>
+          <h2 id="avgDb">--</h2>
+          <span class="text-muted">dB</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card metric-card text-center">
+        <div class="card-body">
+          <h6 class="text-muted">Readings (24h)</h6>
+          <h2 id="readingCount">--</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-12 text-center">
+      <button id="toggleMicBtn" class="btn btn-primary btn-lg">Start Monitoring</button>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-header">Noise Level History</div>
+        <div class="card-body"><canvas id="historyChart" height="100"></canvas></div>
+      </div>
+      <div class="card mt-3">
+        <div class="card-header">Predicted Noise — Next 6 Hours</div>
+        <div class="card-body"><canvas id="predictionChart" height="90"></canvas></div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-header">Recommendations</div>
+        <ul id="recommendationsList" class="list-group list-group-flush"></ul>
+      </div>
+      <div class="card mt-3">
+        <div class="card-header">Sound Category Breakdown (24h)</div>
+        <div class="card-body"><canvas id="categoryChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
